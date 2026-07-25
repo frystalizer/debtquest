@@ -1,6 +1,6 @@
 const { useState, useEffect } = React;
 
-const INITIAL_DEBT = 300000000; 
+const INITIAL_DEBT = 300000000;
 const MILESTONE_STEP = 100000000;
 const START_YEAR = 2026;
 const START_MONTH = 6; // July (0-indexed)
@@ -140,7 +140,7 @@ function App() {
   const milestoneProjection = projectWorkdaysAhead(debtToMilestone);
   const totalProjection = projectWorkdaysAhead(remainingDebt);
 
-  const handleTileClick = (dateKey) => {
+  const handleTileClick = (dateKey, day) => {
     const newChecked = new Set(checkedKeys);
 
     if (newChecked.has(dateKey)) {
@@ -150,10 +150,9 @@ function App() {
       newChecked.add(dateKey);
       setAnimatingTile(dateKey);
 
-      // Trigger Confetti Celebration
       if (window.confetti) {
         window.confetti({
-          particleCount: 30,
+          particleCount: 35,
           spread: 60,
           origin: { y: 0.85 }
         });
@@ -169,7 +168,7 @@ function App() {
         workdaysLeft: totalProjection.workdaysCount
       });
 
-      setTimeout(() => setAnimatingTile(null), 250);
+      setTimeout(() => setAnimatingTile(null), 300);
     }
 
     setCheckedKeys(newChecked);
@@ -186,16 +185,16 @@ function App() {
   const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
   const firstDayIndex = monthDate.getDay();
   const padding = (firstDayIndex + 6) % 7;
+
   const today = new Date();
   const dailyRate = getDailyRateForMonth(currentYear, currentMonth);
 
   return (
     <div className="w-full max-w-[380px] bg-[#1e293b] border border-[#334155] rounded-2xl p-5 shadow-2xl overflow-hidden relative">
       
-      {/* Toast Popup */}
       {toast && (
         <div className="fixed top-5 left-1/2 -translate-x-1/2 bg-[#1e293b] border border-[#334155] rounded-xl p-3 px-5 shadow-2xl z-50 text-center animate-bounce">
-          <div className="text-lg font-black text-white">+{toast.amount}M</div>
+          <div className="text-lg font-extrabold text-white">+{toast.amount}M</div>
           <div className="text-xs font-semibold text-slate-300">{toast.msg}</div>
           <div className="text-[11px] text-[#f97316] font-bold mt-1">{toast.workdaysLeft} workdays left</div>
         </div>
@@ -205,7 +204,6 @@ function App() {
         🏠 <span>DebtQuest</span>
       </div>
 
-      {/* Hero Metric: Remaining Debt */}
       <div className="mb-5">
         <div className="text-[11px] text-slate-400 uppercase tracking-wider font-semibold mb-1">
           Remaining Debt
@@ -218,7 +216,6 @@ function App() {
         </div>
       </div>
 
-      {/* Progress Bar */}
       <div className="relative bg-[#334155] h-[22px] rounded-full overflow-hidden mb-5 flex items-center">
         <div 
           className="bg-blue-600 h-full transition-all duration-300 rounded-full"
@@ -229,7 +226,6 @@ function App() {
         </span>
       </div>
 
-      {/* Milestone Target */}
       <div className="bg-blue-500/10 border-l-4 border-blue-500 p-3 rounded-r-lg mb-5">
         <div className="text-[11px] text-slate-400 uppercase font-semibold">Next Milestone</div>
         <div className="font-bold text-base text-slate-100">
@@ -239,7 +235,6 @@ function App() {
         <div className="text-xs text-blue-400 font-semibold mt-0.5">{milestoneProjection.workdaysCount} workdays left</div>
       </div>
 
-      {/* Calendar Grid */}
       <div className="mb-5">
         <div className="text-[11px] text-slate-400 uppercase font-semibold mb-2">Workday Tracker</div>
         <div className="bg-black/25 border border-[#334155] rounded-xl p-2.5">
@@ -305,11 +300,11 @@ function App() {
               return (
                 <button
                   key={day}
-                  onClick={() => handleTileClick(dateKey)}
+                  onClick={() => handleTileClick(dateKey, day)}
                   className={`aspect-square flex flex-col items-center justify-center rounded transition-all duration-200 select-none relative
                     ${isToday ? 'border-2 border-white shadow-[0_0_12px_rgba(255,255,255,0.8)] z-10' : ''}
                     ${isChecked ? 'bg-blue-600 text-white border border-blue-400 shadow-[0_0_8px_rgba(37,99,235,0.6)]' : 'bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800'}
-                    ${isAnimating ? 'scale-125' : 'scale-100'}
+                    ${isAnimating ? 'scale-110' : 'scale-100'}
                   `}
                 >
                   <span className="text-[11px] font-bold leading-none">{day}</span>
@@ -321,7 +316,6 @@ function App() {
         </div>
       </div>
 
-      {/* Stats Summary */}
       <div className="grid grid-cols-2 gap-3 border-t border-[#334155] pt-4 mb-4">
         <div>
           <div className="text-[11px] text-slate-400 uppercase font-semibold">Total Earned</div>
@@ -335,11 +329,10 @@ function App() {
         </div>
       </div>
 
-      {/* Collapsible Earnings Settings */}
-      <details className="bg-black/20 border border-[#334155] rounded-lg mb-4 overflow-hidden">
+      <details className="bg-black/20 border border-[#334155] rounded-lg mb-4 group overflow-hidden transition-all">
         <summary className="p-2.5 px-3.5 text-[11px] font-bold text-slate-400 uppercase tracking-wider cursor-pointer flex justify-between items-center select-none">
           <span>Monthly Net Earnings</span>
-          <span className="chevron text-sm transition-transform duration-200">›</span>
+          <span className="text-xs transition-transform group-open:rotate-90">›</span>
         </summary>
         <div className="p-3 pt-0 flex gap-2">
           <div className="flex items-center bg-black/25 border border-[#334155] rounded-lg px-2.5 py-1.5 flex-1 min-w-0">
@@ -361,8 +354,7 @@ function App() {
         </div>
       </details>
 
-      {/* Projected Debt-Free Date */}
-      <div>
+      <div className="pt-2">
         <div className="text-[11px] text-slate-400 uppercase font-semibold">Projected Debt-Free Date</div>
         <div className="font-bold text-sm text-slate-100">{totalProjection.dateString}</div>
         <div className="text-xs text-slate-400 mt-0.5">{totalProjection.workdaysCount} total workdays remaining</div>
