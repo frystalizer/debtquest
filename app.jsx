@@ -190,7 +190,7 @@ function App() {
   const dailyRate = getDailyRateForMonth(currentYear, currentMonth);
 
   return (
-    <div className="w-full max-w-[380px] bg-[#1e293b] border border-[#334155] rounded-2xl p-5 shadow-2xl overflow-hidden relative">
+    <div className="w-full max-w-[380px] bg-[#1e293b] border border-[#334155] rounded-2xl p-5 shadow-2xl relative my-auto">
 
       {toast && (
         <div className="absolute top-4 left-1/2 -translate-x-1/2 bg-[#0f172a]/95 backdrop-blur-md border border-[#334155] rounded-xl py-2 px-5 shadow-2xl z-50 text-center animate-bounce pointer-events-none min-w-[200px]">
