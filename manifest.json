@@ -1,0 +1,20 @@
+{
+  "name": "DebtQuest",
+  "short_name": "DebtQuest",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#1e293b",
+  "icons": [
+    {
+      "src": "https://fav.farm/🏠",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://fav.farm/🏠",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
